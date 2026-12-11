@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --ember: #ff5a1f;
+    --ink: #0b0b0b;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-chalk text-ink font-sans antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: var(--ember);
+    color: #fff;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display uppercase;
+    line-height: 0.84;
+    letter-spacing: -0.02em;
+  }
+
+  /* Lenis */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+}
+
+@layer components {
+  .display-xl {
+    font-size: clamp(2.75rem, 9.2vw, 11rem);
+  }
+  .display-lg {
+    font-size: clamp(2.25rem, 6.6vw, 7.5rem);
+  }
+  .display-md {
+    font-size: clamp(1.75rem, 3.6vw, 3.5rem);
+  }
+  .eyebrow {
+    @apply font-sans text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.34em];
+  }
+  .rule {
+    @apply h-px w-full bg-current opacity-15;
+  }
+  .pin-track {
+    position: relative;
+  }
+  .pin {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: hidden;
+  }
+  .scrim-b {
+    background: linear-gradient(
+      to top,
+      rgba(8, 8, 8, 0.88) 0%,
+      rgba(8, 8, 8, 0.45) 32%,
+      rgba(8, 8, 8, 0) 68%
+    );
+  }
+  .scrim-t {
+    background: linear-gradient(to bottom, rgba(8, 8, 8, 0.7) 0%, rgba(8, 8, 8, 0) 45%);
+  }
+  .sample-tag {
+    @apply inline-flex items-center gap-1.5 border border-current px-2 py-[3px] text-[9px] font-medium uppercase tracking-[0.2em] opacity-50;
+  }
+}
+
+@layer utilities {
+  .grain::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0.055;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  .edge-fade {
+    mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
